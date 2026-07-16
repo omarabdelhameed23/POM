@@ -1,3 +1,6 @@
+package pages;
+
+import bots.ActionsBot;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
@@ -5,6 +8,7 @@ import org.testng.Assert;
 public class LoginPage {
     //Variables
     private WebDriver driver; //Only one driver should be working in the entire project
+    private ActionsBot actionsBot;
 
     //Locators
     private final By userName = By.id("user-name");
@@ -21,7 +25,7 @@ public class LoginPage {
         driver.findElement(userName).sendKeys(username);
         driver.findElement(password).sendKeys(pass);
         driver.findElement(loginButton).click();
-        return this; // -> it's like return new LoginPage(driver);
+        return this; // -> it's like return new pages.LoginPage(driver);
     }
 
     //Validations
